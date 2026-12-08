@@ -1,0 +1,41 @@
+# Cấu hình Streamlit cho ứng dụng hỗ trợ phân loại ảnh mô bệnh học
+[server]
+headless = true            # không tự mở trình duyệt khi khởi động
+# Không đặt address/port ở đây: nền tảng cloud tự quyết định, đặt cứng có thể làm app không khởi động.
+# Mặc định cổng 8501. Chỉ cho truy cập từ chính máy này: thêm --server.address localhost khi chạy.
+maxUploadSize = 50         # MB cho mỗi ảnh (ảnh vi thể khoảng 0,5–1 MB)
+enableStaticServing = true # phục vụ thư mục static/ (phông chữ) để app chạy được cả khi mạng LAN không có Internet
+
+[browser]
+gatherUsageStats = false   # không gửi thống kê sử dụng
+
+[client]
+toolbarMode = "minimal"    # ẩn các nút dành cho lập trình viên
+showErrorDetails = "none"  # không hiện chi tiết lỗi Python cho người dùng
+
+[theme]                    # giao diện sáng kiểu trạm làm việc giải phẫu bệnh số
+base = "light"
+primaryColor = "#0284C7"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+baseRadius = "10px"
+font = "Inter, 'Segoe UI', sans-serif"
+codeFont = "JetBrains Mono, Consolas, monospace"
+
+# Phông tự phục vụ từ static/fonts (giấy phép SIL OFL 1.1, kèm theo trong thư mục)
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter.ttf"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/JetBrainsMono.ttf"
+weight = "100 800"
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"

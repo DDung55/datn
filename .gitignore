@@ -1,0 +1,27 @@
+# Repo chỉ chứa những gì app web (app.py) cần để chạy trên cloud.
+# Các mục dưới đây vẫn nằm nguyên trên máy, chỉ không được đưa lên git.
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Cài đặt cá nhân của Claude Code
+.claude/settings.local.json
+
+# 96 ảnh BreakHis thử nghiệm: chỉ dùng để đo tốc độ trên máy
+anh_thu/
+
+# Trọng số app web không dùng (app chỉ nạp mo_hinh/student_kd_trien_khai.pt)
+mo_hinh/teacher_trien_khai.pt
+mo_hinh/student_baseline_best.pt
+mo_hinh/student_baseline_trien_khai.pt
+
+# Đo tốc độ trên CPU (cần các ảnh và trọng số ở trên nên chỉ chạy được trên máy)
+do_toc_do.py
+code/
+ket_qua_do.csv
+
+# Các phiên bản cũ đã lưu trữ
+ban_cu_buoc14/
+ban_cu_chi_tiet_tung_anh/

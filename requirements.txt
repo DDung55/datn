@@ -1,0 +1,10 @@
+# Thư viện cho app web (app.py), ghim đúng phiên bản đã kiểm thử.
+# PyTorch lấy bản chỉ dùng CPU: nhẹ hơn nhiều so với bản CUDA mặc định trên PyPI.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+# Ghim đúng 1.68.0 vì giao_dien.css bám theo cấu trúc trang của Streamlit 1.68
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.3
+pillow==12.3.0
