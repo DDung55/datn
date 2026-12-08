@@ -46,6 +46,13 @@ py -3.14 -m py_compile app.py mo_hinh_app.py du_lieu.py do_toc_do.py   # only av
   - `VUNG_KHONG_CHAC = (0.40, 0.60)` gives a third outcome, "Không chắc chắn", which also shows which class the model leans toward. This band was fixed in advance; do not tune it on test results.
   - Images whose aspect ratio is more than 5% away from 700/460 are flagged (`lech_ty_le`).
 - **Windows power throttling:** `tat_tiet_kiem_dien()` runs at import and switches off Windows 11 power throttling (EcoQoS) for this process only. Without it the server process can run about 3.5× slower, which distorts the displayed timings.
+- **Cloud CPU quota:** `gioi_han_luong_torch()` also runs at import. On Linux it reads the cgroup CPU quota (`so_cpu_duoc_cap()`) and lowers `torch.set_num_threads` to match.
+  - Why: PyTorch otherwise opens one thread per host core, and the threads stall each other.
+  - Measured with a 1 vCPU cap (Windows Job Object): 0.567 s per image with the default threads vs 0.029 s with 1 thread.
+  - On Windows there is no cgroup, so nothing changes and the Bảng 3.10 conditions stay intact.
+- **Measured footprint of the whole app:**
+  - Working set is about 445 MB after the model loads, 567 MB for one user with 96 images, and 885 MB for 3 concurrent users with 96 images each.
+  - Free 512 MB / 0.1 vCPU tiers (Render, Koyeb) are too small. At 0.1 vCPU the first page takes about 100 s.
 - **Layout ("digital pathology workstation"):** sidebar (model info and usage steps), navy banner, upload card, 6 KPI cards, then one results table for any number of images. There is no per-image detail view; the previous version that had one is archived in `ban_cu_chi_tiet_tung_anh/`.
 - **App flow and state:**
   - Classification starts automatically on upload; there is no classify button.

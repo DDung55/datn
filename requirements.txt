@@ -1,10 +1,47 @@
-# Thư viện cho app web (app.py), ghim đúng phiên bản đã kiểm thử.
+# Thư viện cho app web (app.py), ghim toàn bộ đúng phiên bản đã chạy và kiểm thử (Python 3.14).
+# Ghim cả thư viện phụ thuộc để cloud cài lại y hệt, tránh bản mới ra sau làm app hỏng.
+# Đã kiểm tra cài được trên Linux x86_64 + Python 3.14 (pip --dry-run, chỉ dùng gói dựng sẵn).
 # PyTorch lấy bản chỉ dùng CPU: nhẹ hơn nhiều so với bản CUDA mặc định trên PyPI.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0+cpu
 torchvision==0.29.2+cpu
-# Ghim đúng 1.68.0 vì giao_dien.css bám theo cấu trúc trang của Streamlit 1.68
-streamlit==1.68.0
-pandas==3.1.2
+altair==6.4.0
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.7.22
+charset-normalizer==3.5.1
+click==8.5.1
+filelock==3.29.0
+fsspec==2026.9.0
+h11==0.16.0
+idna==3.20
+itsdangerous==2.2.0
+jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+markupsafe==3.0.3
+mpmath==1.3.0
+narwhals==2.30.0
+networkx==3.7
 numpy==2.5.3
+packaging==26.3
+pandas==3.1.2
 pillow==12.3.0
+protobuf==7.36.2
+pyarrow==26.0.1
+pydeck==0.9.3
+python-dateutil==2.9.0.post0
+python-multipart==0.0.34
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+setuptools==78.1.0
+six==1.17.0
+starlette==1.10.0
+streamlit==1.68.0   # đúng 1.68.0: giao_dien.css bám theo cấu trúc trang của Streamlit 1.68
+sympy==1.14.0
+typing-extensions==4.16.0
+urllib3==2.8.0
+uvicorn==0.56.0
+watchdog==7.1.1
+websockets==17.4

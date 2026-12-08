@@ -41,7 +41,35 @@ def tat_tiet_kiem_dien():
         return False
 
 
+def so_cpu_duoc_cap(goc="/sys/fs/cgroup"):
+    """Số CPU mà container được cấp theo cgroup (Linux trên cloud), hoặc None nếu không bị giới hạn.
+    Container thường thấy toàn bộ nhân của máy chủ dù chỉ được cấp một phần CPU."""
+    def doc(ten):
+        with open(os.path.join(goc, ten)) as f:
+            return f.read().split()
+    try:                                               # cgroup v2: "quota period" hoặc "max period"
+        quota, period = doc("cpu.max")[:2]
+        return None if quota == "max" else max(1, int(quota) // int(period))
+    except (OSError, ValueError):
+        pass
+    try:                                               # cgroup v1: quota = -1 nghĩa là không giới hạn
+        quota, period = int(doc("cpu/cpu.cfs_quota_us")[0]), int(doc("cpu/cpu.cfs_period_us")[0])
+        return None if quota <= 0 else max(1, quota // period)
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def gioi_han_luong_torch():
+    """Giảm số luồng PyTorch về đúng số CPU được cấp. Nếu để PyTorch mở luồng theo số nhân của máy chủ,
+    các luồng phải chờ nhau: đo với giới hạn 1 vCPU, mỗi ảnh mất 0,567 s thay vì 0,029 s.
+    Trên máy Windows không có cgroup nên không đổi gì (giữ nguyên điều kiện đo Bảng 3.10)."""
+    n = so_cpu_duoc_cap()
+    if n and n < torch.get_num_threads():
+        torch.set_num_threads(n)
+
+
 tat_tiet_kiem_dien()
+gioi_han_luong_torch()
 
 
 @st.cache_resource(show_spinner=False)
